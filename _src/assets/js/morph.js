@@ -119,7 +119,8 @@
   // The other scenes: a journey from one place to another, drawn left to right in the same
   // 1000 x 40 box, with a small vehicle that travels it as the countdown (it arrives when the
   // next card comes). Routes from OpenStreetMap (OSRM road routing: the bike on the paved SP15 and
-  // SS62, the Vespa through towns on the SS62, so no motorway), turned to run left
+  // SS62, the Vespa through towns on the SS62, so no motorway; the walk on the Alta Via 1 trail,
+  // relation 177743, main line without variants), turned to run left
   // to right, kept moving forward (hairpins smoothed out), simplified and squashed in height.
   const ICON = {
     plane: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="fill" d="M21 12.2c0-.7-.6-1.2-1.3-1.2H15L10.4 3.6H8.6l2.2 7.4H6.3L4.6 8.8H3.2l1 3.4-1 3.4h1.4l1.7-2.2h4.5l-2.2 7.4h1.8L15 13.4h4.7c.7 0 1.3-.5 1.3-1.2z"/></svg>',
@@ -143,6 +144,14 @@
         `<path class="halo" d="${d}" stroke-width="${w + 1.2}"/><path class="limb" d="${d}" stroke-width="${w}"/>`).join("") +
       '<circle class="hub" cx="11.1" cy="-5.4" r="2.6"/><circle class="fill" cx="11.1" cy="-5.4" r="2"/>' +
       '<circle class="hub" cx="6.6" cy="16.4" r=".8"/><circle class="hub" cx="22.6" cy="16.4" r=".8"/></svg>',
+    // A walker with a rucksack and a pole, mid-stride: the rucksack behind, then the far leg and arm,
+    // the body, the near leg and arm (limbs with background-coloured halos, like the riders).
+    hiker: '<svg viewBox="0 -1 22 22" width="21" height="21" aria-hidden="true">' +
+      '<g class="line"><path d="M16.2 7.4 18 20.4" style="stroke-width:1.1"/></g>' +
+      '<rect class="fill cut" x="6" y="4.4" width="4.6" height="6.8" rx="1.5"/>' +
+      [["M10.6 11.6 8.9 15.8 6.8 20", 2.2], ["M10.9 6 9.7 9.8", 1.6], ["M11.7 5 10.6 11.6", 3], ["M10.6 11.6 12.9 15.6 14.6 20", 2.2], ["M11.5 6 14 8.8 16.3 8.2", 1.6]].map(([d, w]) =>
+        `<path class="halo" d="${d}" stroke-width="${w + 1.2}"/><path class="limb" d="${d}" stroke-width="${w}"/>`).join("") +
+      '<circle class="hub" cx="12.6" cy="1.8" r="2.4"/><circle class="fill" cx="12.6" cy="1.8" r="1.8"/></svg>',
   };
   const JOURNEYS = [
     { name: "flight", d: "M8 32 Q500 0 992 32", from: ["London Heathrow", 0.8, 80], to: ["Bologna", 99.2, 80], icon: ICON.plane, turn: 1,
@@ -153,6 +162,8 @@
       caption: "The hardest cycling day of my life", title: "From Felino up to the Cisa pass by bike, 49 km, through Calestano, Ravarano and Berceto. Route © OpenStreetMap contributors (ODbL)." },
     { name: "vespa", d: "M8.0 10.4C11.3 10.5 21.0 10.2 27.5 10.9C34.1 11.6 42.3 13.8 47.3 14.4C52.3 15.0 55.8 14.3 57.7 14.6C59.5 14.8 56.0 15.8 58.4 16.0C60.8 16.3 70.0 15.7 72.4 16.1C74.7 16.5 71.5 18.0 72.6 18.5C73.6 19.0 74.1 18.9 78.7 19.1C83.4 19.2 94.6 19.0 100.5 19.3C106.4 19.7 110.2 21.0 114.0 21.2C117.9 21.4 115.2 20.5 123.7 20.3C132.1 20.1 157.0 19.9 164.5 20.1C172.1 20.4 165.8 21.6 168.8 21.9C171.8 22.3 179.2 22.0 182.5 22.2C185.9 22.4 184.5 23.1 188.9 23.2C193.3 23.3 201.2 22.3 209.0 22.9C216.8 23.5 226.9 26.0 235.9 26.8C244.9 27.5 257.2 27.1 263.1 27.6C269.1 28.0 267.2 29.3 271.5 29.7C275.9 30.0 283.7 29.1 289.3 29.7C294.9 30.3 296.9 32.9 305.2 33.4C313.6 33.8 333.5 32.2 339.3 32.3C345.2 32.4 339.2 33.7 340.5 34.1C341.9 34.4 342.9 34.4 347.4 34.2C351.8 34.0 357.5 33.1 367.2 32.9C377.0 32.6 394.9 32.5 406.0 32.8C417.0 33.2 417.7 35.1 433.5 35.0C449.2 34.9 489.0 33.1 500.4 32.3C511.7 31.4 497.9 30.8 501.6 30.0C505.2 29.1 516.9 27.7 522.3 27.1C527.7 26.5 530.4 27.4 534.2 26.5C537.9 25.6 541.6 22.7 544.9 21.8C548.2 20.8 539.5 21.9 553.9 20.9C568.4 19.9 615.2 16.8 631.8 15.9C648.4 15.0 648.1 15.6 653.6 15.3C659.1 15.0 662.1 14.3 664.8 14.2C667.5 14.1 667.8 14.8 669.9 14.7C672.0 14.6 672.1 13.7 677.4 13.3C682.7 12.9 697.2 12.7 701.5 12.4C705.8 12.1 701.1 11.7 703.4 11.3C705.7 11.0 711.3 10.5 715.3 10.4C719.2 10.2 722.3 10.7 727.1 10.5C731.8 10.3 736.2 9.0 743.7 9.4C751.1 9.7 763.7 12.0 771.7 12.7C779.7 13.4 787.5 13.0 791.5 13.3C795.4 13.7 792.6 14.7 795.5 14.8C798.4 14.9 802.3 13.8 808.9 13.8C815.5 13.9 830.3 15.0 835.1 15.1C839.9 15.1 836.2 14.2 837.8 14.1C839.4 14.0 839.9 14.7 844.9 14.4C850.0 14.1 858.2 13.8 868.0 12.3C877.8 10.7 894.2 5.9 903.8 5.0C913.3 4.1 921.3 6.0 925.2 6.6C929.1 7.2 925.1 8.4 927.3 8.7C929.4 8.9 934.8 8.0 938.3 8.2C941.7 8.3 942.1 9.2 948.0 9.7C953.9 10.2 968.0 11.2 973.7 11.2C979.3 11.3 978.9 10.2 981.9 10.0C985.0 9.9 990.3 10.4 992.0 10.4", from: ["Calestano", 0.8, 26.0, "under"], to: ["Lerici", 99.2, 26.1, "over"], stops: [["Passo della Cisa", 30.1, 80.6, "under"], ["Aulla", 72.9, 25.6, "over"], ["Sarzana", 90.5, 13.0, "over"]], icon: ICON.vespa, turn: 0.3,
       caption: "Weekend at the beach on my ET3", title: "From Calestano over the Cisa pass to Lerici on my Vespa ET3, 97 km on the old Strada della Cisa, through Aulla and Sarzana. Route © OpenStreetMap contributors (ODbL)." },
+    { name: "hike", d: "M8.0 6.9C12.6 6.6 28.5 5.2 35.5 5.0C42.5 4.8 45.4 4.2 50.1 5.5C54.7 6.9 58.8 11.9 63.3 13.1C67.8 14.3 72.2 12.3 77.1 12.7C82.0 13.0 89.4 14.7 92.7 15.1C95.9 15.4 95.9 14.3 96.6 14.7C97.4 15.1 94.6 16.9 97.0 17.5C99.4 18.0 106.6 17.4 110.9 17.9C115.1 18.4 120.3 19.3 122.5 20.3C124.8 21.3 117.8 23.3 124.3 23.7C130.7 24.1 152.0 22.4 161.4 22.8C170.9 23.3 173.7 25.8 181.2 26.5C188.7 27.1 197.3 26.4 206.5 26.7C215.6 27.1 226.5 28.3 236.2 28.5C245.9 28.6 258.4 27.6 264.6 27.5C270.8 27.5 271.3 28.4 273.2 28.2C275.2 28.0 273.1 26.3 276.3 26.4C279.5 26.6 283.0 29.3 292.5 29.1C302.0 28.8 324.0 26.0 333.4 24.7C342.9 23.3 343.8 21.4 349.3 21.0C354.9 20.6 361.1 22.2 366.7 22.1C372.3 22.0 376.7 22.1 382.8 20.4C388.9 18.7 393.9 13.9 403.3 12.1C412.6 10.2 430.0 9.6 438.9 9.5C447.8 9.3 451.8 10.8 456.7 11.0C461.6 11.2 464.1 10.4 468.5 10.7C472.8 11.0 479.7 11.0 482.9 12.9C486.0 14.8 484.4 20.5 487.4 21.9C490.4 23.2 496.2 20.9 500.6 21.0C505.0 21.1 511.4 21.9 513.7 22.6C516.1 23.2 512.0 24.2 514.7 25.0C517.4 25.7 525.6 25.8 530.0 27.1C534.5 28.5 536.8 31.7 541.4 33.0C546.0 34.2 552.3 34.5 557.4 34.8C562.6 35.2 567.8 35.4 572.4 35.0C576.9 34.6 582.3 33.4 585.0 32.6C587.6 31.7 584.7 30.3 588.2 30.0C591.7 29.8 596.8 31.0 605.8 31.2C614.8 31.4 634.4 32.7 642.0 31.1C649.6 29.5 648.3 23.0 651.4 21.5C654.5 20.1 657.3 22.4 660.7 22.3C664.2 22.2 668.9 21.1 672.0 21.0C675.1 21.0 675.0 22.6 679.2 22.0C683.4 21.5 690.4 18.5 697.4 17.8C704.4 17.0 716.3 18.9 721.1 17.8C725.9 16.7 721.5 12.0 726.4 11.2C731.2 10.4 742.3 13.1 750.2 12.7C758.0 12.4 768.6 9.5 773.4 8.9C778.3 8.3 778.1 8.8 779.1 9.0C780.0 9.2 777.7 10.0 779.2 10.2C780.7 10.4 782.1 10.6 788.1 10.0C794.0 9.5 807.6 7.5 814.9 7.0C822.2 6.6 828.3 7.2 831.7 7.4C835.1 7.6 830.2 8.2 835.3 8.4C840.5 8.6 854.6 9.0 862.5 8.7C870.3 8.5 877.0 7.3 882.7 7.0C888.4 6.7 888.3 6.5 896.7 7.2C905.1 7.8 924.3 10.0 933.2 10.7C942.0 11.4 940.1 11.7 949.9 11.1C959.7 10.5 985.0 7.6 992.0 6.9", from: ["Lago di |Braies", 0.8, 17.2, "under"], to: ["Belluno", 99.2, 17.2, "over"], stops: [["Lagazuoi", 27.4, 70.3, "under"], ["Civetta", 58.5, 81.4, "under"], ["Pian de Fontana", 77.5, 21.9, "over"]], icon: ICON.hiker, turn: 0.15,
+      caption: "My ideal vacation", title: "The Alta Via 1 of the Dolomites on foot, about 117 km from Lago di Braies to Belluno, past Lagazuoi, round the Civetta and past Pian de Fontana. Trail \u00a9 OpenStreetMap contributors (ODbL)." },
   ];
   function journey(j) {
     const el = document.createElement("div");
@@ -581,6 +592,21 @@
     });
   }
 
+  // The canvas over the picture's box, larger by a margin on every side (BLEED) for the flying pixels.
+  function makeCanvas(g) {
+    canvas = document.createElement("canvas");
+    canvas.className = "morph-canvas"; canvas.setAttribute("aria-hidden", "true");
+    const m = Math.round(Math.max(g.W, g.H) * BLEED);  // device px on every side
+    Object.assign(canvas.style, {
+      position: "absolute", left: g.box.left - g.hbox.left - m / g.dpr + "px", top: g.box.top - g.hbox.top - m / g.dpr + "px",
+      width: (g.W + 2 * m) / g.dpr + "px", height: (g.H + 2 * m) / g.dpr + "px", zIndex: 1, pointerEvents: "none",
+    });
+    canvas.width = g.W + 2 * m; canvas.height = g.H + 2 * m;
+    host.appendChild(canvas);
+    img.style.visibility = "hidden";
+    return m;
+  }
+
   // ---- Moving between the portrait (-1) and the items. ----
   let dir = 1;  // 1 forwards, -1 backwards (set by back()); only the carousel uses it
   async function go(target) {
@@ -591,18 +617,10 @@
       const g = geometry();
       if (!g.W || !g.H) throw new Error("no box");
       const [from, to] = await Promise.all([shape(shown, g), shape(target, g)]);
-      if (!canvas) {
-        canvas = document.createElement("canvas");
-        canvas.className = "morph-canvas"; canvas.setAttribute("aria-hidden", "true");
-        const m = Math.round(Math.max(g.W, g.H) * BLEED);  // device px on every side
-        Object.assign(canvas.style, {
-          position: "absolute", left: g.box.left - g.hbox.left - m / g.dpr + "px", top: g.box.top - g.hbox.top - m / g.dpr + "px",
-          width: (g.W + 2 * m) / g.dpr + "px", height: (g.H + 2 * m) / g.dpr + "px", zIndex: 1, pointerEvents: "none",
-        });
-        canvas.width = g.W + 2 * m; canvas.height = g.H + 2 * m;
-        host.appendChild(canvas);
-        img.style.visibility = "hidden";
-      }
+      // A fresh canvas each time, at today's size and place, showing `from` until the change starts.
+      if (canvas) canvas.remove();
+      const m = makeCanvas(g);
+      canvas.getContext("2d").drawImage(from.canvas, m, m);
       stage.classList.add("morph-moving");
       if (flowAnim) flowAnim.cancel();
       cancelAnimationFrame(planeRaf);
@@ -682,21 +700,23 @@
     advance();
   }
 
-  // A resize: go straight back to the portrait.
+  // A resize: once the window stops changing, the card on show is redrawn at the new size. The
+  // text, the countdown and the pass go on as they were. During a change it waits for the end.
   if (window.ResizeObserver) new ResizeObserver(seatButtons).observe(bar);
-  window.addEventListener("resize", () => {
-    if (busy) return;
-    if (canvas) { canvas.remove(); canvas = null; }
-    img.style.visibility = "";
-    if (shown >= 0) { shown = -1; textEl.innerHTML = homeHTML; }
-    host.classList.remove("morph-clickable"); host.title = "";
-    if (manual) pos = -1;
-    updateBar();
-    cache = {}; cacheKey = "";
+  let refitTimer = 0;
+  async function refit() {
+    if (busy) { refitTimer = setTimeout(refit, 300); return; }
     const g = geometry();
-    shape(-1, g).catch(() => {});
-    later(rand(FACE));
-  });
+    if (!g.W || !g.H) return;
+    try {
+      const sh = await shape(shown, g);  // a new size clears the cache
+      if (busy || shown < 0 || !canvas) return;  // the portrait is the picture itself: nothing to redraw
+      canvas.remove();
+      const m = makeCanvas(g);
+      canvas.getContext("2d").drawImage(sh.canvas, m, m);
+    } catch (e) {}
+  }
+  window.addEventListener("resize", () => { clearTimeout(refitTimer); refitTimer = setTimeout(refit, 200); });
 
   // Test hook: window.__morph(i, flight, words) shows item i now (-1 or nothing: the portrait).
   // flight "slide" forces the calm-mode carousel step.

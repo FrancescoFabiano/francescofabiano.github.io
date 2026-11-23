@@ -141,6 +141,12 @@
     .line { stroke-width: 1.8px; stroke-dasharray: 0.1 5; opacity: 0.6; }
 }
 
+// The Alta Via 1: a footpath, short dashes close together.
+.morph-route-hike .morph-route-bed {
+    .band { display: none; }
+    .line { stroke-width: 1.4px; stroke-dasharray: 2 3; opacity: 0.6; }
+}
+
 .morph-route-flown {
     stroke-width: 1.6px;
     clip-path: inset(0 100% 0 0);
@@ -216,6 +222,11 @@
 // The Vespa is drawn larger: its wheels on the road like the car's.
 .morph-route.morph-route-vespa .morph-mover {
     margin-top: -20px;
+}
+
+// The walker: feet on the trail.
+.morph-route.morph-route-hike .morph-mover {
+    margin-top: -19px;
 }
 
 // Ground vehicles ride on top of their way, not through it.

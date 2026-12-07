@@ -74,6 +74,10 @@
   title: A 700-year-old <span>problem.</span>
   text: Dante wrote <span>nested beliefs</span> seven centuries ago, and reasoning with them is still an open problem. It was the topic of my <a target="_blank" href="/assets/ffabiano_phd_thesis.pdf">PhD thesis</a>, and I am still working on it.
 
+- image: /assets/pic/morph/academic_lineage.svg
+  title: My academic <span>lineage.</span>
+  text: My PhD advisor <span>Agostino Dovier</span> studied with Alberto Policriti, who studied with <span>Martin Davis</span>, who studied with <span>Alonzo Church</span>. Church also supervised <span>Alan Turing</span>, so in my <a target="_blank" href="https://mathgenealogy.org/id.php?id=284963">academic family tree</a> Turing is my great-great-uncle. My <a target="_blank" href="https://www.csauthors.net/distance/francesco-fabiano/paul-erdos">Erdős number</a> is <span>3</span>, through Jonathan Lenchner and János Pach.
+
 - quote: No one knows everything, but true wisdom is to know whom to ask.
   author: Students’ proverb, in Moss, Dynamic Epistemic Logic
   title: On <span>sharing.</span>
